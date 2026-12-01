@@ -1,9 +1,9 @@
 {
-  "model": "LightGBM (From Scratch)",
-  "balanced_accuracy": 0.7127408903439097,
-  "roc_auc": 0.779919943625218,
-  "high_risk_recall": 0.7114083145343216,
-  "high_risk_precision": 0.17931118511899927,
-  "high_risk_f1": 0.28642792266770467,
-  "overall_accuracy": 0.713858320976092
+  "model": "Self-Paced Ensemble + LightGBM",
+  "balanced_accuracy": 0.7174624411323227,
+  "roc_auc": 0.7881540539397813,
+  "high_risk_recall": 0.7223654527876249,
+  "high_risk_precision": 0.18078799854821148,
+  "high_risk_f1": 0.28919781956584845,
+  "overall_accuracy": 0.7133510236998881
 }

@@ -16,8 +16,8 @@
 - `src/metrics.py`: tính Balanced Accuracy, ROC-AUC, Confusion Matrix, top đặc trưng và lưu kết quả JSON.
 - `results/`: lưu file JSON kết quả của các mô hình.
 - `LeVanVien_logistic_regression.ipynb`: mô hình Logistic Regression (Lê Văn Viễn).
-- `member2_randomforest.ipynb`: mô hình Random Forest & Balanced Random Forest (Trần Bình Minh).
-- `member3_lightgbm.ipynb`: mô hình LightGBM (Bùi Quốc Cường).
+- `TranBinhMinh_random_forest.ipynb`: mô hình Random Forest & Balanced Random Forest (Trần Bình Minh).
+- `BuiQuocCuong_lightgbm.ipynb`: mô hình LightGBM (Bùi Quốc Cường).
 - `compare_models.py`: đọc thư mục `results/` và in bảng so sánh các mô hình.
 
 ## Cài đặt và chạy

@@ -1,12 +1,3 @@
-"""Bộ hàm đánh giá dùng chung cho cả 3 thành viên (Home Credit Default Risk).
-
-Sử dụng bộ chỉ số chuẩn cho dữ liệu mất cân bằng:
-- Balanced Accuracy (`balanced_accuracy_score`) — tiêu chí xếp hạng chính
-- ROC-AUC (`roc_auc_score`, nếu truyền `y_prob`) — tiêu chuẩn ngành tài chính & Kaggle
-- Confusion Matrix (`confusion_matrix`)
-- Classification Report (`classification_report`: Precision, Recall, F1-score)
-"""
-
 import json
 from pathlib import Path
 
@@ -24,8 +15,7 @@ from sklearn.metrics import (
 from src.config import NEG_LABEL, POS_LABEL, POS_LABEL_NAME, RESULTS_DIR, TARGET_NAMES
 
 
-def evaluate_model(model_name: str, y_true, y_pred, y_prob=None) -> dict:
-    """Tính toán và in Balanced Accuracy, ROC-AUC (nếu có), Confusion Matrix & Classification Report."""
+def evaluate_model(model_name, y_true, y_pred, y_prob=None):
     bal_acc = float(balanced_accuracy_score(y_true, y_pred))
     overall_acc = float(accuracy_score(y_true, y_pred))
     cm = confusion_matrix(y_true, y_pred, labels=[NEG_LABEL, POS_LABEL])
@@ -49,14 +39,12 @@ def evaluate_model(model_name: str, y_true, y_pred, y_prob=None) -> dict:
         "overall_accuracy": overall_acc,
     }
 
-    print(f"\n{'=' * 65}")
-    print(f"EVALUATION REPORT: {model_name}")
-    print(f"{'=' * 65}")
-    print(f"Balanced Accuracy : {bal_acc:.4f}")
+    print(f"\n--- {model_name} ---")
+    print(f"Balanced Accuracy: {bal_acc:.4f}")
     if auc is not None:
-        print(f"ROC-AUC           : {auc:.4f}")
-    print(f"Overall Accuracy  : {overall_acc:.4f}")
-    print("\nConfusion Matrix (rows=Actual [0, 1], cols=Predicted [0, 1]):")
+        print(f"ROC-AUC:           {auc:.4f}")
+    print(f"Overall Accuracy:  {overall_acc:.4f}")
+    print("\nConfusion Matrix:")
     print(cm)
     print("\nClassification Report:")
     print(
@@ -72,52 +60,42 @@ def evaluate_model(model_name: str, y_true, y_pred, y_prob=None) -> dict:
     return metrics
 
 
-def save_result(metrics: dict, filename: str, results_dir: Path = RESULTS_DIR) -> Path:
-    """Lưu kết quả đánh giá ra file JSON riêng của từng thành viên trong `results/`."""
+def save_result(metrics, filename, results_dir=RESULTS_DIR):
+    results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     out_path = results_dir / f"{filename}.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
-    print(f"Saved metrics to {out_path}")
+    print(f"Đã lưu kết quả vào {out_path}")
     return out_path
 
 
-def evaluate_and_save(model_name: str, filename: str, y_true, y_pred, y_prob=None) -> dict:
-    """Đánh giá mô hình và lưu kết quả JSON để so sánh 3 thành viên."""
+def evaluate_and_save(model_name, filename, y_true, y_pred, y_prob=None):
     metrics = evaluate_model(model_name, y_true, y_pred, y_prob=y_prob)
     save_result(metrics, filename)
     return metrics
 
 
-def plot_confusion_matrix(y_true, y_pred, model_name: str) -> None:
-    """Vẽ Confusion Matrix dạng heatmap trong notebook."""
+def plot_confusion_matrix(y_true, y_pred, model_name):
     cm = confusion_matrix(y_true, y_pred, labels=[NEG_LABEL, POS_LABEL])
-    display_labels = ["low_risk (0)", "high_risk (1)"]
+    labels = ["low_risk (0)", "high_risk (1)"]
     plt.figure(figsize=(5.5, 4.2))
-    sns.heatmap(
-        cm,
-        annot=True,
-        fmt=",d",
-        cmap="Blues",
-        xticklabels=display_labels,
-        yticklabels=display_labels,
-    )
-    plt.title(f"Confusion Matrix — {model_name}")
+    sns.heatmap(cm, annot=True, fmt=",d", cmap="Blues", xticklabels=labels, yticklabels=labels)
+    plt.title(f"Confusion Matrix - {model_name}")
     plt.xlabel("Predicted")
     plt.ylabel("Actual")
     plt.tight_layout()
     plt.show()
 
 
-def get_top_features(model, feature_names: list, top_n: int = 15) -> list:
-    """Lấy Top-N đặc trưng quan trọng nhất."""
+def get_top_features(model, feature_names, top_n=15):
     if not hasattr(model, "feature_importances_"):
-        raise AttributeError("Model does not expose `feature_importances_`.")
+        raise AttributeError("Model không có thuộc tính feature_importances_.")
     return sorted(zip(model.feature_importances_, feature_names), reverse=True)[:top_n]
 
 
-def load_all_results(results_dir: Path = RESULTS_DIR) -> pd.DataFrame:
-    """Đọc tất cả file JSON trong `results/` để so sánh toàn bộ mô hình."""
+def load_all_results(results_dir=RESULTS_DIR):
+    results_dir = Path(results_dir)
     if not results_dir.exists():
         return pd.DataFrame()
 

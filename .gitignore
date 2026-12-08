@@ -1,16 +1,9 @@
-# Dữ liệu Kaggle lớn (>100MB, không push lên GitHub)
 data/*.csv
 data/*.zip
 
-# Môi trường ảo & cache Python / Jupyter
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-
-# File xuất tạm & EDA nội bộ (không push lên GitHub)
-eda_report.md
-eda_report.pdf
-eda_report.html
-generate_eda_plots.py
+.DS_Store

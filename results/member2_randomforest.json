@@ -1,0 +1,9 @@
+{
+  "model": "BalancedRandomForest (Library)",
+  "balanced_accuracy": 0.6969602109331925,
+  "roc_auc": 0.7638517704827633,
+  "high_risk_recall": 0.6970673541733806,
+  "high_risk_precision": 0.168,
+  "high_risk_f1": 0.2707472775065715,
+  "overall_accuracy": 0.6968703660344963
+}

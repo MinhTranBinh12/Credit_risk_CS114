@@ -1,0 +1,9 @@
+{
+  "model": "LightGBM (Tuned)",
+  "balanced_accuracy": 0.7158693876842257,
+  "roc_auc": 0.7862845512325267,
+  "high_risk_recall": 0.6853045439896874,
+  "high_risk_precision": 0.19180985883732468,
+  "high_risk_f1": 0.29972867261002856,
+  "overall_accuracy": 0.7414995187179687
+}
